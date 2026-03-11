@@ -1,0 +1,262 @@
+{
+  "Type": "Abstract",
+  "Debug": "DisplayState",
+
+  "Parameters": {
+    "Appearance": {
+      "Value": "Deer_Stag",
+      "Description": "The NPC's model."
+    },
+    "MaxHealth": {
+      "Value": 100,
+      "Description": "Max health for the NPC"
+    },
+    "FoodToEat": {
+      "Value": "Food_Beef_Raw",
+      "Description": "The food it will pull out and eat"
+    },
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.BlankTemplate.name",
+      "Description": "Translation key for NPC name display"
+    },
+      "SleepingAttack": {
+      "Value": "Root_NPC_Attack_Melee",
+      "Description": "Attack to use on NPCs that annoy it while sleeping"
+  }
+  },
+  "Appearance": { "Compute": "Appearance" },
+  "MaxHealth": {"Compute": "MaxHealth"},
+  "NameTranslationKey": {"Compute": "NameTranslationKey"},
+
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 3,
+      "Gravity": 10,
+      "MaxFallSpeed": 8,
+      "Acceleration": 10
+    },
+    {
+      "Type": "Fly",
+      "MaxFallSpeed": 2,
+      "Gravity": 4,
+      "MinHeightOverGround": 2,
+      "MaxHeightOverGround": 4
+    }
+  ],
+  
+  "StartState": "Idle",
+  "InitialMotionController": "Walk",
+  "StateTransitions": [
+      {
+          "States": [
+              {
+                  "From": [],
+                  "To": ["Sleep"]
+              }
+          ],
+          "Actions": [
+              {
+                  "Type": "PlayAnimation",
+                  "Slot": "Status",
+                  "Animation": "Laydown"
+              },
+              {
+                  "Type": "Timeout",
+                  "Delay": [1, 1]
+              }
+          ]
+      },
+      {
+          "States": [
+              {
+                  "From": ["Sleep"],
+                  "To": []
+              }
+          ],
+          "Actions": [
+              {
+                  "Type": "PlayAnimation",
+                  "Slot": "Status",
+                  "Animation": "Wake"
+              },
+              {
+                  "Type": "Timeout",
+                  "Delay": [1, 1]
+              }
+          ]
+      },
+      {
+        "States": [
+          {
+            "From": ["Eat"],
+            "To": []
+          }
+        ],
+        "Actions": [
+          {
+            "Type": "PlayAnimation",
+            "Slot": "Status"
+          },
+          {
+            "Type": "Inventory",
+            "Operation": "SetHotbar",
+            "Slot": 1,
+            "Item": "Food_Bread",
+            "UseTarget": false
+          }
+        ]
+      }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "State",
+        "State": "Idle"
+      },
+      "Instructions": [
+        {
+          "Sensor": {
+            "Type": "State",
+            "State": ".Default"
+          },
+          "Instructions": [
+            {
+              "Actions": [
+                {
+                  "Type": "Random",
+                  "Actions": [
+                    {
+                      "Weight": 10,
+                      "Action": {
+                        "Type": "State",
+                        "State": ".Guard"
+                      }
+                    },
+                    {
+                      "Weight": 70,
+                      "Action": {
+                        "Type": "State",
+                        "State": "Sleep"
+                      }
+                    },
+                    {
+                      "Weight": 20,
+                      "Action": {
+                        "Type": "State",
+                        "State": "Eat"
+                      }
+                    }
+                  ]
+                }
+                
+              ]
+            }
+          ]
+        },
+            {
+      "Sensor": {
+        "Type": "State",
+        "State": ".Guard"
+      },
+      "Instructions": [
+        {
+          "ActionsBlocking": true,
+          "Continue": true,
+            "Actions": [
+            {
+              "Type": "Timeout",
+              "Delay": [ 5, 10 ]
+            },
+            {
+              "Type": "State",
+              "State": "Idle"
+            }
+          ]
+        },
+        {
+          "Reference": "Component_Instruction_Intelligent_Idle_Motion_Follow_Path"
+        }
+      ]
+    }
+
+      ]
+    },
+    {
+      "Sensor": {
+        "Type": "State",
+        "State": "Sleep"
+      },
+      "Instructions": [
+        {
+          "Reference": "Component_Instruction_Play_Animation_In_State_For_Duration",
+          "Modify": {
+            "_ExportStates": ["Idle.Default"],
+            "Animation": "Sleep",
+            "Duration": [5,6]
+          }
+        },
+        {
+          "Sensor": {
+            "Type": "Beacon",
+            "Message": "Annoy_Ogre",
+            "Range": 5
+          },
+          "Actions": [
+            {
+              "Type": "Attack",
+              "Attack": {"Compute": "SleepingAttack"},
+              "AttackPauseRange": [1,2]
+            }
+          ]
+        },
+        {
+          "ActionsBlocking": true,
+            "Actions": [
+            {
+              "Type": "Timeout",
+              "Delay": [5,10]
+            },
+            {
+              "Type": "State",
+              "State": "Idle"
+            }
+          ]
+        }
+
+        
+      ]
+    },
+    {
+      "Sensor": {
+        "Type": "State",
+        "State": "Eat"
+      },
+      "Instructions": [
+        {
+          "ActionsBlocking": true,
+          "Continue": true,
+          "Actions": [
+            {
+              "Type": "Inventory",
+              "Operation": "SetHotbar",
+              "Item": {"Compute": "FoodToEat"},
+              "Slot": 0,
+              "UseTarget": false
+            }
+          ]
+        },
+        {
+          "Reference": "Component_Instruction_Play_Animation_In_State_For_Duration",
+          "Modify": {
+            "_ExportStates": ["Idle.Default"],
+            "Animation": "Eat",
+            "Duration": [5,6]
+          }
+        }
+      ]
+    }
+    ]
+  
+}
+

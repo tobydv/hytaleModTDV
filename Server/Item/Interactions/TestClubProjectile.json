@@ -1,0 +1,22 @@
+{
+  "Type": "Projectile",
+  "Config": "ProjectileConfigTestClub",
+  "RunTime": 0.2,
+  "Effects": {
+    "FirstPersonParticles": [
+      {
+        "SystemId": "IceBall",
+        "Color": "#34abdb"
+      }
+    ],
+    "ItemAnimationId": "Shoot",
+    "ClearAnimationOnFinish": true
+  },
+  "Next": {
+    "Type": "ChangeStat",
+    "Behaviour": "Set",
+    "StatModifiers": {
+      "StaminaRegenDelay": 0
+    }
+  }
+}

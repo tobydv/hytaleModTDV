@@ -1,0 +1,8 @@
+{
+  "Physics": {
+    "Type": "Standard",
+    "Bounciness": 0
+  },
+  "Model": "Arrow_Crude",
+  "LaunchForce": 2
+}
