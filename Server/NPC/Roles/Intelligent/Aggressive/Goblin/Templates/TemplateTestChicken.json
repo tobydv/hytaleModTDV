@@ -19,10 +19,30 @@
       "Value": "server.npcRoles.BlankTemplate.name",
       "Description": "Translation key for NPC name display"
     },
-      "SleepingAttack": {
+    "SleepingAttack": {
       "Value": "Root_NPC_Attack_Melee",
       "Description": "Attack to use on NPCs that annoy it while sleeping"
-  }
+    },
+    "Attack": {
+      "Value": "Root_NPC_Attack_Melee",
+      "Description": "Default attack to use in combat"
+    },
+    "AttackPauseRange": {
+      "Value": [1,2],
+      "Description": "The cooldown on this NPC's attacks"
+    },
+    "AttackDistance": {
+      "Value": 5,
+      "Description": "How far the NPC will attack from"
+    },
+    "FoodNpcGroups": {
+      "Value": ["TestRat"],
+      "Description": "Groups of edible NPCs we can spawn"
+    },
+    "FoodNPCBeacon": {
+      "Value": "EdibleRat",
+      "Description": "The beacon which will spawn a food NPC"
+    }
   },
   "Appearance": { "Compute": "Appearance" },
   "MaxHealth": {"Compute": "MaxHealth"},
@@ -134,14 +154,14 @@
                       }
                     },
                     {
-                      "Weight": 70,
+                      "Weight": 10,
                       "Action": {
                         "Type": "State",
                         "State": "Sleep"
                       }
                     },
                     {
-                      "Weight": 20,
+                      "Weight": 10,
                       "Action": {
                         "Type": "State",
                         "State": "Eat"
