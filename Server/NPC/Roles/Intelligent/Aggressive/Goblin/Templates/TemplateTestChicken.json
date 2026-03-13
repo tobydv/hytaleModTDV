@@ -53,7 +53,7 @@
     },
     "CombatRelativeTurnSpeed": {
       "Value": 1.5,
-      "Description": "Modifier that decides turn speed difference in combat."
+      "Description": "Modifier that decides turn speed difference in combat"
     },
     "FoodNpcGroups": {
       "Value": ["TestRat"],
@@ -62,6 +62,22 @@
     "FoodNPCBeacon": {
       "Value": "EdibleRat",
       "Description": "The beacon which will spawn a food NPC"
+    },
+    "LeashDistance": {
+      "Value": 10,
+      "Description": "How far the NPC will wander before wanting to return to its spawn position"
+    },
+    "HardLeashDistance": {
+      "Value": 40,
+      "Description": "NPC will return to spawn point upon being this far from it"
+    },
+    "LeashMinPlayerDistance": {
+      "Value": 8,
+      "Description": "How far a player must be from the NPC for it to give up chasing"
+    },
+    "LeashTimer": {
+      "Value": [5, 10],
+      "Description": "How long the NPC must be out of LeashMinPlayerDistance of the player and outside of the leash range to give up chasing"
     }
   },
   "Appearance": { "Compute": "Appearance" },
@@ -359,6 +375,26 @@
             ]
             },
             {
+              "Reference": "Component_Instruction_Soft_Leash",
+              "Modify": {
+                "_ExportStates": [
+                  "ReturnHome"
+                ],
+                "LeashDistance": {
+                  "Compute": "LeashDistance"
+                },
+                "LeashMinPlayerDistance": {
+                  "Compute": "LeashMinPlayerDistance"
+                },
+                "LeashTimer": {
+                  "Compute": "LeashTimer"
+                },
+                "HardLeashDistance": {
+                  "Compute": "HardLeashDistance"
+                }
+              }
+            },
+            {
               "Reference": "Component_Instruction_Intelligent_Chase",
               "Modify": {
                 "_ExportStates": [
@@ -375,7 +411,7 @@
             "Type": "Target",
             "Range": 5
           },
-          "ActionBlocking":true,
+          "ActionsBlocking":true,
           "Actions": [
             {
               "Type": "Attack",
@@ -531,6 +567,59 @@
                   "State": "Idle"
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Sensor": {
+        "Type": "State",
+        "State": "ReturnHome"
+      },
+      "Instructions": [
+        {
+          "Sensor": {
+            "Type": "And",
+            "Sensors": [
+              {
+                "Type": "Damage",
+                "Combat": true,
+                "TargetSlot": "LockedTarget"
+              },
+              {
+                "Enabled": {"Compute": "AbsoluteDetectionRange \u003E 0"},
+                "Type": "Target",
+                "TargetSlot": "LockedTarget",
+                "Range": {"Compute": "AbsoluteDetectionRange"}
+              }
+            ]
+          },
+          "Actions": [
+            {
+              "Type": "State",
+              "State": "Combat"
+            }
+          ]
+        },
+        {
+          "Sensor": {
+            "Type": "Leash",
+            "Range": {"Compute": "LeashDistance * 0.3"}
+          },
+          "BodyMotion": {
+            "Type": "Seek",
+            "SlowDownDistance": {"Compute": "LeashDistance * 0.4"},
+            "StopDistance": {"Compute": "LeashDistance * 0.2"},
+            "RelativeSpeed": 0.8,
+            "UsePathfinder": true
+          }
+        },
+        {
+          "Actions": [
+            {
+              "Type": "State",
+              "State": "Idle"
             }
           ]
         }
