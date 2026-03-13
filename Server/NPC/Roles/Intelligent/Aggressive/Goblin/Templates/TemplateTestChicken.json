@@ -78,6 +78,10 @@
     "LeashTimer": {
       "Value": [5, 10],
       "Description": "How long the NPC must be out of LeashMinPlayerDistance of the player and outside of the leash range to give up chasing"
+    },
+    "LeashEnabled": {
+      "Value": true,
+      "Description": "Whether the NPC will be leashed"
     }
   },
   "Appearance": { "Compute": "Appearance" },
@@ -300,7 +304,7 @@
             {
               "Type": "Attack",
               "Attack": {"Compute": "SleepingAttack"},
-              "AttackPauseRange": [1,2]
+              "AttackPauseRange": {"Compute": "AttackPauseRange"}
             }
           ]
         },
@@ -375,6 +379,7 @@
             ]
             },
             {
+              "Enabled": {"Compute": "LeashEnabled"},
               "Reference": "Component_Instruction_Soft_Leash",
               "Modify": {
                 "_ExportStates": [
@@ -409,7 +414,7 @@
         {
           "Sensor": {
             "Type": "Target",
-            "Range": 5
+            "Range": {"Compute": "AttackDistance"}
           },
           "ActionsBlocking":true,
           "Actions": [
@@ -467,12 +472,12 @@
               "Sensor": {
                 "Reference": "Component_Sensor_Lost_Target_Detection",
                 "Modify": {
-                  "ViewRange": 10,
+                  "ViewRange": {"Compute": "ViewRange"},
                   "ViewSector": {
                     "Compute": "ViewSector"
                   },
-                  "HearingRange": 10,
-                  "AbsoluteDetectionRange": 10,
+                  "HearingRange": {"Compute": "HearingRange"},
+                  "AbsoluteDetectionRange": {"Compute": "AbsoluteDetectionRange"},
                   "TargetSlot": "LockedTarget"
                 }
               },
@@ -487,12 +492,12 @@
               "Sensor": {
                 "Reference": "Component_Sensor_Standard_Detection",
                 "Modify": {
-                  "ViewRange": 10,
+                  "ViewRange": {"Compute": "ViewRange"},
                   "ViewSector": {
                     "Compute": "ViewSector"
                   },
-                  "HearingRange": 10,
-                  "AbsoluteDetectionRange": 10,
+                  "HearingRange": {"Compute": "HearingRange"},
+                  "AbsoluteDetectionRange": {"Compute": "AbsoluteDetectionRange"},
                   "Attitudes": [
                     "Hostile",
                     "Neutral"
