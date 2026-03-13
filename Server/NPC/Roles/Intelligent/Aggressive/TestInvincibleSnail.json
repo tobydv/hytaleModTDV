@@ -4,6 +4,9 @@
     "Modify": {
         "MaxHealth": 100,
         "Appearance": "Chicken",
-        "LeashEnabled": false
+        "AbsoluteDetectionRange": 1000,
+        "LeashEnabled": false,
+        "ViewRange": 1000,
+        "ViewSector": 360
     }
 }
