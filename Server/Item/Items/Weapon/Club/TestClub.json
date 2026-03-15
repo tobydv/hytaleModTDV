@@ -13,6 +13,9 @@
   "Utility": {
     "Compatible": true
   },
+  "Interactions": {
+    "Primary": "TestClubPrimary"
+  },
   "InteractionVars": {
     "Club_Swing_Left_Effect": {
       "Interactions": [
@@ -85,10 +88,7 @@
           }
         }
       ]
-    },
-    "TestClubSpawnArrow": "TestClubSpawnArrow",
-    "Primary_Shoot_Impact": "OnhitExplosion",
-    "TestClubSecondaryShootStrength4": "BigFireball"
+    }
   },
   "DroppedItemAnimation": "Items/Animations/Dropped/Dropped_Diagonal_Left.blockyanim",
   "IconProperties": {
@@ -115,9 +115,5 @@
   "MaxDurability": 170,
   "DurabilityLossOnHit": 0.56,
   "Weapon": {},
-  "ItemSoundSetId": "ISS_Weapons_Blunt_Small",
-  "Interactions": {
-    "Primary": "TestClubPrimary",
-    "Secondary": "TestClubSecondary"
-  }
+  "ItemSoundSetId": "ISS_Weapons_Blunt_Small"
 }

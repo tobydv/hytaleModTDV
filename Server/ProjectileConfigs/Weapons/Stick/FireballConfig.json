@@ -7,14 +7,14 @@
   },
   "Physics": {
     "Type": "Standard",
-    "Gravity": 20,
+    "Gravity": 8,
     "TerminalVelocityAir": 50,
     "TerminalVelocityWater": 15,
     "RotationMode": "VelocityDamped",
-    "Bounciness": 0.0,
+    "Bounciness": 0.468,
     "SticksVertically": true
   },
-  "LaunchForce": 40,
+  "LaunchForce": 50,
   "SpawnOffset": {
     "X": 0.15,
     "Y": -0.25,
@@ -29,39 +29,8 @@
           "DefaultOk": true,
           "DefaultValue": {
             "Interactions": [
-              {
-                "Type": "Explode",
-                "Config": {
-                  "DamageEntities": true,
-                  "DamageBlocks": false,
-                  "BlockDamageRadius": 7,
-                  "BlockDamageFalloff": 0,
-                  "EntityDamageRadius": 20,
-                  "EntityDamage": 5,
-                  "EntityDamageFalloff": 0,
-                  "Knockback": {
-                    "Type": "Point",
-                    "Force": 50
-                  }
-                }
-              }
+              "Weapon_Stick_Fire_Impact_Base"
             ]
-          }
-        },
-        {
-          "Type": "Selector",
-          "Effects": {
-            "Particles": [
-              {
-                "SystemId": "Explosion_Big",
-                "TargetEntityPart": "Entity",
-                "Color": "#d86009"
-              }
-            ]
-          },
-          "Selector": {
-            "Id": "AOECircle",
-            "Range": 20
           }
         },
         "Weapon_Stick_Fire_Projectile_Despawn_Delay",

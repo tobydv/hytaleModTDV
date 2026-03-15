@@ -70,9 +70,9 @@
         "Interactions": [
           {
             "Type": "Replace",
-            "Var": "TestClubSpawnArrow",
+            "Var": "Fireball",
             "DefaultOk": true,
-            "DefaultValue": "Root_Weapon_Shortbow_Primary_Shoot"
+            "DefaultValue": "BigFireball"
           }
         ]
       }

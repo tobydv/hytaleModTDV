@@ -1,8 +1,0 @@
-{
-  "Type": "Projectile",
-  "Config": "BigFireballConfig",
-  "Next": {
-    "Type": "Simple",
-    "RunTime": 0.2
-  }
-}

@@ -1,0 +1,13 @@
+{
+  "Type": "Selector",
+  "Selector": {
+    "Id": "AOECircle",
+    "Range": 1,
+    "Offset": {
+      "X": 10,
+      "Z": 10,
+      "Y": 10
+    }
+  },
+  "HitBlock": "BreakBlock"
+}
