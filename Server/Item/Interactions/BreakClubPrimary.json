@@ -1,13 +1,19 @@
 {
   "Type": "Selector",
   "Selector": {
-    "Id": "AOECircle",
+    "Id": "AOECylinder",
     "Range": 1,
     "Offset": {
-      "X": 10,
-      "Z": 10,
-      "Y": 10
-    }
+      "Y": -1
+    },
+    "Height": 1
   },
-  "HitBlock": "BreakBlock"
+  "HitBlock": "Break_Container",
+  "Next": {
+    "Type": "Simple"
+  },
+  "Failed": {
+    "Type": "Simple"
+  },
+  "IgnoreOwner": true
 }
